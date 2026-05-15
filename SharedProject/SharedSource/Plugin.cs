@@ -83,7 +83,8 @@ namespace PTTRadio
             {
                 var character = Character.Controlled;
                 if (character == null) return false;
-                if (!character.IsKeyDown(InputType.Voice)) return false;
+                if (!PlayerInput.KeyDown(InputType.Voice)) return false;
+                if (GUI.KeyboardDispatcher.Subscriber != null) return false;
                 if (VoipCapture.Instance == null) return false;
                 if (VoipCapture.Instance.ForceLocal) return false;
                 return ChatMessage.CanUseRadio(character, out _);
